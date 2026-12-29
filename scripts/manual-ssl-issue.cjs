@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { setTimeout: wait } = require('node:timers/promises');
 
-const domain = 'dostavka.aian14.ru';
+const domain = 'delivery.aian14.ru';
 const outputDir = process.env.AIAN_SSL_OUTPUT;
 const readyFile = path.join(outputDir, 'challenge-uploaded.ok');
 const challengeFile = path.join(outputDir, 'upload-this-file.txt');

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dostavka.aian14.ru/sitemap.xml
+Sitemap: https://delivery.aian14.ru/sitemap.xml
