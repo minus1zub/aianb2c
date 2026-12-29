@@ -11,6 +11,6 @@ export default {
   },
   optimizeDeps: {
     noDiscovery: true,
-    include: ["gsap", "three"],
+    include: ["gsap"],
   },
 };

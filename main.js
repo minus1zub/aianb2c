@@ -1,3 +1,4 @@
+import { createCargoScene } from "./cargo-scene.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -6,9 +7,10 @@ gsap.registerPlugin(ScrollTrigger);
 const body = document.body;
 const service = "delivery";
 let route = body.dataset.route || "Владивосток → Якутск";
-const landingVersion = "delivery-cargo-twin-3.3";
+const landingVersion = "delivery-taiga-4.0";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const topbar = document.querySelector(".topbar");
+const finalSection = document.querySelector(".final-cta");
 const mobileCta = document.querySelector(".mobile-cta");
 const pageQuery = new URLSearchParams(location.search);
 const allowedCargoLocations = new Set(["seller", "store", "client", "other"]);
@@ -99,28 +101,26 @@ if (typeof window.ym === "function" && window.AIAN_YM_ID) {
 }
 
 const directionControl = document.querySelector(".js-swap-direction");
-const warehouseTriggers = [
-  ...document.querySelectorAll("[data-warehouse-trigger]"),
-];
-const warehouseTrigger = warehouseTriggers[0];
-let lastWarehouseTrigger = warehouseTrigger;
-const reverseArrivalNote = document.querySelector("[data-arrival-note]");
+let lastWarehouseTrigger;
+const seasonDay = new Date().toLocaleDateString("sv-SE", {
+  timeZone: "Asia/Yakutsk",
+});
+const inSeason = seasonDay >= "2026-12-20" && seasonDay <= "2027-03-21";
+document.querySelector("[data-season]").hidden = !inSeason;
+document.querySelector("[data-expired]").hidden = inSeason;
+
 const directions = {
   "vladivostok-yakutsk": {
     start: "Владивосток",
     end: "Якутск",
-    endCase: "Якутск",
     preposition: "в",
-    arrival: "Якутск · груз прибыл",
-    hasWarehouse: true,
+    code: "VVO → YKS",
   },
   "yakutsk-vladivostok": {
     start: "Якутск",
     end: "Владивосток",
-    endCase: "Владивосток",
     preposition: "во",
-    arrival: "Владивосток · груз прибыл",
-    hasWarehouse: false,
+    code: "YKS → VVO",
   },
 };
 let activeDirection = body.dataset.direction || "vladivostok-yakutsk";
@@ -139,18 +139,16 @@ function applyDirection(direction, { userInitiated = false } = {}) {
   document
     .querySelectorAll("[data-route-end]")
     .forEach((element) => (element.textContent = config.end));
+  document.querySelector("[data-route-preposition]").textContent =
+    config.preposition;
+  document.querySelector("[data-code]").textContent = config.code;
+  const forward = direction === "vladivostok-yakutsk";
   document
-    .querySelectorAll("[data-route-end-case]")
-    .forEach((element) => (element.textContent = config.endCase));
+    .querySelectorAll("[data-forward]")
+    .forEach((el) => (el.hidden = !forward));
   document
-    .querySelectorAll("[data-route-preposition]")
-    .forEach((element) => (element.textContent = config.preposition));
-  const arrivalCity = document.querySelector("[data-arrival-city]");
-  if (arrivalCity) arrivalCity.textContent = config.arrival;
-  warehouseTriggers.forEach((trigger) => {
-    trigger.hidden = !config.hasWarehouse;
-  });
-  if (reverseArrivalNote) reverseArrivalNote.hidden = config.hasWarehouse;
+    .querySelectorAll("[data-reverse]")
+    .forEach((el) => (el.hidden = forward));
   directionControl?.setAttribute(
     "aria-label",
     `Сейчас ${route}. Поменять направление`,
@@ -175,9 +173,9 @@ if (directionControl) {
   }
   const queryDirection = pageQuery.get("direction");
   applyDirection(
-    directions[queryDirection]
+    Object.hasOwn(directions, queryDirection)
       ? queryDirection
-      : directions[savedDirection]
+      : Object.hasOwn(directions, savedDirection)
         ? savedDirection
         : activeDirection,
   );
@@ -217,14 +215,14 @@ document.querySelectorAll(".js-contact").forEach((link) => {
   });
 });
 
-// One GSAP timeline directs the DOM story and the Three.js cargo twin.
+// One GSAP timeline directs the DOM story and the CSS parcel.
 const journey = document.querySelector(".journey");
 const journeyStage = document.querySelector(".journey-stage");
 const panels = [...document.querySelectorAll("[data-scene-step]")];
 const railStops = [...document.querySelectorAll(".route-rail li")];
-const railFill = document.querySelector(".route-rail-track i");
-let cargoScene = null;
-let lastSceneProgress = 0;
+const cargoScene = createCargoScene(document.querySelector(".parcel"), {
+  reducedMotion,
+});
 let currentStage = -1;
 let scenePauseCall = null;
 let journeyScrollTrigger = null;
@@ -232,29 +230,8 @@ let guidedJourneyAnimation = null;
 let guidedJourneyFrame = 0;
 let previousScrollBehavior = { value: "", priority: "" };
 
-async function bootCargoScene() {
-  try {
-    const { createCargoScene } = await import("./cargo-scene.js");
-    cargoScene = createCargoScene(document.querySelector("#cargo-scene"), {
-      reducedMotion,
-    });
-    if (!cargoScene) {
-      body.classList.add("no-webgl");
-      return;
-    }
-    cargoScene.setProgress(lastSceneProgress);
-    if (!reducedMotion && !journeyScrollTrigger?.isActive) cargoScene.pause();
-  } catch {
-    body.classList.add("no-webgl");
-  }
-}
-
-bootCargoScene();
-
 function updateStage(progress) {
-  lastSceneProgress = progress;
-  cargoScene?.setProgress(progress);
-  railFill?.style.setProperty("transform", `scaleX(${progress})`);
+  cargoScene.setProgress(progress);
   const nextStage =
     progress < 0.15
       ? 0
@@ -269,6 +246,10 @@ function updateStage(progress) {
   currentStage = nextStage;
   railStops.forEach((stop, index) => {
     stop.classList.toggle("is-active", index === nextStage);
+    stop.firstElementChild.setAttribute(
+      "aria-current",
+      index === nextStage ? "step" : "false",
+    );
     stop.classList.toggle("is-passed", index < nextStage);
   });
   panels.forEach((panel) => {
@@ -288,7 +269,11 @@ function syncChrome() {
   const journeyComplete = journeyScrollTrigger
     ? journeyScrollTrigger.progress >= 0.98
     : scrollY > innerHeight * 0.65;
-  mobileCta?.classList.toggle("is-visible", journeyComplete);
+  mobileCta?.classList.toggle(
+    "is-visible",
+    journeyComplete &&
+      finalSection.getBoundingClientRect().top > innerHeight - 70,
+  );
 }
 
 if (journey && journeyStage && !reducedMotion) {
@@ -313,7 +298,7 @@ if (journey && journeyStage && !reducedMotion) {
     .to(storyState, { progress: 0.7, duration: 0.6 }, 4.7)
     .to(storyState, { progress: 0.7, duration: 1.25 }, 5.3)
     .to(storyState, { progress: 1, duration: 0.72 }, 6.55)
-    .to(storyState, { progress: 1, duration: 3.05 }, 7.27)
+    .to(storyState, { progress: 1, duration: 1.5 }, 7.27)
     .to(hero, { autoAlpha: 0, yPercent: -8, duration: 0.32 }, 1.2)
     .fromTo(
       note1,
@@ -338,48 +323,20 @@ if (journey && journeyStage && !reducedMotion) {
     .to(note3, { autoAlpha: 0, x: 35, duration: 0.32 }, 6.55)
     .fromTo(
       arrivalTicket,
-      {
-        autoAlpha: 0,
-        x: () => (innerWidth < 900 ? -24 : -210),
-        y: () => (innerWidth < 900 ? 48 : 110),
-        scale: 0.16,
-        rotation: -5,
-        clipPath: "inset(38% 44% 38% 44%)",
-      },
-      {
-        autoAlpha: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        rotation: 0,
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: 0.48,
-      },
-      6.7,
-    )
-    .to(
-      ".city-type-start",
-      { autoAlpha: 0, xPercent: -10, duration: 0.7 },
-      1.25,
-    )
-    .fromTo(
-      ".city-type-end",
-      { autoAlpha: 0, xPercent: 8 },
-      { autoAlpha: 1, xPercent: 0, duration: 0.7 },
-      6.55,
-    )
-    .to(".scene-atmosphere", { opacity: 0.72, duration: 0.7 }, 6.55);
-
+      { autoAlpha: 0, y: 28 },
+      { autoAlpha: 1, y: 0, duration: 0.45 },
+      6.75,
+    );
   film.eventCallback("onUpdate", () => updateStage(storyState.progress));
   updateStage(0);
 
   journeyScrollTrigger = ScrollTrigger.create({
     trigger: journey,
     start: "top top",
-    end: () => `+=${innerHeight * (innerWidth < 720 ? 5.4 : 6.2)}`,
+    end: () => `+=${innerHeight * (innerWidth < 720 ? 3.2 : 3.6)}`,
     pin: journeyStage,
     animation: film,
-    scrub: 0.65,
+    scrub: 0.3,
     anticipatePin: 1,
     invalidateOnRefresh: true,
     onToggle: (self) => {
@@ -397,6 +354,16 @@ if (journey && journeyStage && !reducedMotion) {
   updateStage(0);
 }
 
+railStops.forEach((stop, i) =>
+  stop.firstElementChild.addEventListener("click", () => {
+    if (!journeyScrollTrigger) return;
+    const { start, end } = journeyScrollTrigger;
+    scrollTo({
+      top: start + (end - start) * [0, 0.27, 0.46, 0.68, 0.92][i],
+      behavior: "instant",
+    });
+  }),
+);
 function clearGuidedJourney() {
   const root = document.documentElement;
   cancelAnimationFrame(guidedJourneyFrame);
@@ -540,40 +507,10 @@ if (!reducedMotion) {
   gsap.from(".hero-copy > *", {
     y: 30,
     autoAlpha: 0,
-    duration: 0.9,
-    stagger: 0.085,
+    duration: 0.45,
+    stagger: 0.05,
     ease: "power3.out",
     delay: 0.12,
-  });
-
-  gsap.utils
-    .toArray(
-      ".trust-strip article, .calculation-copy > *, .calculation-inputs li, .faq-layout > *, .final-inner > *",
-    )
-    .forEach((element) => {
-      gsap.from(element, {
-        y: 44,
-        autoAlpha: 0,
-        duration: 0.85,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: element,
-          start: "top 88%",
-          once: true,
-        },
-      });
-    });
-
-  gsap.to(".cta-route", {
-    rotation: 5,
-    scale: 1.08,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".final-cta",
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 1,
-    },
   });
 }
 
@@ -706,7 +643,7 @@ document.querySelector(".js-warehouse-cta")?.addEventListener("click", () => {
   track("warehouse_cta");
   track("cta_click", {
     location: "warehouse",
-    copy: "Получить расчет",
+    copy: "Получить расчёт",
   });
   closeDialog(warehouseDialog);
   requestAnimationFrame(() =>
@@ -922,7 +859,7 @@ addEventListener("pagehide", (event) => {
   clearTimeout(formTimer);
   cancelAnimationFrame(formViewportFrame);
   formObserver?.disconnect();
-  cargoScene?.destroy();
+  cargoScene.pause();
 });
 
 addEventListener("pageshow", (event) => {
