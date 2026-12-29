@@ -7,11 +7,9 @@ gsap.registerPlugin(ScrollTrigger);
 const body = document.body;
 const service = "delivery";
 let route = body.dataset.route || "Владивосток → Якутск";
-const landingVersion = "delivery-taiga-4.0";
+const landingVersion = "delivery-route-4.1";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const topbar = document.querySelector(".topbar");
-const finalSection = document.querySelector(".final-cta");
-const mobileCta = document.querySelector(".mobile-cta");
 const pageQuery = new URLSearchParams(location.search);
 const allowedCargoLocations = new Set(["seller", "store", "client", "other"]);
 const cargoLocationHint = allowedCargoLocations.has(
@@ -106,7 +104,9 @@ const seasonDay = new Date().toLocaleDateString("sv-SE", {
   timeZone: "Asia/Yakutsk",
 });
 const inSeason = seasonDay >= "2026-12-20" && seasonDay <= "2027-03-21";
-document.querySelector("[data-season]").hidden = !inSeason;
+document.querySelectorAll("[data-season]").forEach((el) => {
+  el.hidden = !inSeason;
+});
 document.querySelector("[data-expired]").hidden = inSeason;
 
 const directions = {
@@ -220,11 +220,9 @@ const journey = document.querySelector(".journey");
 const journeyStage = document.querySelector(".journey-stage");
 const panels = [...document.querySelectorAll("[data-scene-step]")];
 const railStops = [...document.querySelectorAll(".route-rail li")];
-const cargoScene = createCargoScene(document.querySelector(".parcel"), {
-  reducedMotion,
-});
+const cargoScene = createCargoScene(document.querySelector(".parcel"));
 let currentStage = -1;
-let scenePauseCall = null;
+
 let journeyScrollTrigger = null;
 let guidedJourneyAnimation = null;
 let guidedJourneyFrame = 0;
@@ -258,22 +256,6 @@ function updateStage(progress) {
     panel.inert = !active;
     panel.style.pointerEvents = active ? "auto" : "none";
   });
-}
-
-function syncChrome() {
-  const overContent = journey
-    ? journey.getBoundingClientRect().bottom <= (topbar?.offsetHeight || 68) + 4
-    : scrollY > innerHeight;
-  topbar?.classList.toggle("is-over-content", overContent);
-  topbar?.classList.toggle("is-solid", scrollY > 24 && !overContent);
-  const journeyComplete = journeyScrollTrigger
-    ? journeyScrollTrigger.progress >= 0.98
-    : scrollY > innerHeight * 0.65;
-  mobileCta?.classList.toggle(
-    "is-visible",
-    journeyComplete &&
-      finalSection.getBoundingClientRect().top > innerHeight - 70,
-  );
 }
 
 if (journey && journeyStage && !reducedMotion) {
@@ -339,16 +321,6 @@ if (journey && journeyStage && !reducedMotion) {
     scrub: 0.3,
     anticipatePin: 1,
     invalidateOnRefresh: true,
-    onToggle: (self) => {
-      scenePauseCall?.kill();
-      if (self.isActive && !body.classList.contains("dialog-open")) {
-        cargoScene?.resume();
-      } else {
-        scenePauseCall = gsap.delayedCall(0.7, () => cargoScene?.pause());
-      }
-    },
-    onUpdate: syncChrome,
-    onRefresh: syncChrome,
   });
 } else {
   updateStage(0);
@@ -514,10 +486,6 @@ if (!reducedMotion) {
   });
 }
 
-addEventListener("scroll", syncChrome, { passive: true });
-addEventListener("resize", syncChrome, { passive: true });
-syncChrome();
-
 document.querySelectorAll(".faq-list details").forEach((item) => {
   item.addEventListener("toggle", () => {
     if (!item.open) return;
@@ -565,15 +533,13 @@ function syncDialogViewport({ ensureActiveField = false } = {}) {
 }
 
 function pauseSceneForDialog() {
-  scenePauseCall?.kill();
-  cargoScene?.pause();
+  cancelGuidedJourney();
   body.classList.add("dialog-open");
 }
 
 function resumeSceneAfterDialog() {
   if (document.querySelector("dialog[open]")) return;
   body.classList.remove("dialog-open");
-  if (!document.hidden && journeyScrollTrigger?.isActive) cargoScene?.resume();
 }
 
 function openDialog(dialog, trigger = document.activeElement) {
@@ -643,7 +609,7 @@ document.querySelector(".js-warehouse-cta")?.addEventListener("click", () => {
   track("warehouse_cta");
   track("cta_click", {
     location: "warehouse",
-    copy: "Получить расчёт",
+    copy: "Получить расчет",
   });
   closeDialog(warehouseDialog);
   requestAnimationFrame(() =>
@@ -839,38 +805,20 @@ document.querySelector(".js-retry-form")?.addEventListener("click", () => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    cancelGuidedJourney();
-    cargoScene?.pause();
-  } else if (
-    journeyScrollTrigger?.isActive &&
-    !body.classList.contains("dialog-open")
-  ) {
-    cargoScene?.resume();
-  }
+  if (document.hidden) cancelGuidedJourney();
 });
 
 addEventListener("pagehide", (event) => {
   cancelGuidedJourney();
   if (event.persisted) {
-    cargoScene?.pause();
     return;
   }
   clearTimeout(formTimer);
   cancelAnimationFrame(formViewportFrame);
   formObserver?.disconnect();
-  cargoScene.pause();
 });
 
 addEventListener("pageshow", (event) => {
   if (!event.persisted) return;
   ScrollTrigger.refresh();
-  if (reducedMotion) {
-    cargoScene?.resume();
-  } else if (
-    journeyScrollTrigger?.isActive &&
-    !body.classList.contains("dialog-open")
-  ) {
-    cargoScene?.resume();
-  }
 });
