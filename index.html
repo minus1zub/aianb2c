@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Бережная доставка вещей и покупок между Владивостоком и Якутском. Заберем груз у вас, продавца или магазина. Расчет — в течение рабочего дня."
+    />
+    <meta name="theme-color" content="#061a19" />
+    <meta property="og:title" content="АЙАН — доставка Владивосток ↔ Якутск" />
+    <meta
+      property="og:description"
+      content="Бережно принимаем груз, страхуем его, показываем статус и доставляем до города выдачи."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dostavka.aian14.ru/" />
+    <link rel="canonical" href="https://dostavka.aian14.ru/" />
+    <title>АЙАН — доставка Владивосток ↔ Якутск</title>
+    <link rel="icon" type="image/webp" href="./assets/logo-ayan-header.webp" />
+    <link
+      rel="preload"
+      href="./fonts/Onest-Variable.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Доставка грузов Владивосток — Якутск",
+        "url": "https://dostavka.aian14.ru/",
+        "provider": {
+          "@type": "Organization",
+          "name": "ООО «Транспортная компания АЙАН»",
+          "url": "https://aian14.ru/",
+          "telephone": "+7 924 560-00-14",
+          "email": "office@aian14.ru"
+        },
+        "areaServed": ["Владивосток", "Якутск"]
+      }
+    </script>
+    <!-- Yandex.Metrika counter -->
+    <script>
+      window.AIAN_YM_ID = 111819324;
+      window.dataLayer = window.dataLayer || [];
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j += 1) {
+          if (document.scripts[j].src === r) return;
+        }
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+      })(
+        window,
+        document,
+        "script",
+        "https://mc.yandex.ru/metrika/tag.js?id=111819324",
+        "ym",
+      );
+      ym(111819324, "init", {
+        ssr: true,
+        webvisor: false,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      });
+    </script>
+    <!-- /Yandex.Metrika counter -->
+  </head>
+  <body data-route="Владивосток → Якутск" data-direction="vladivostok-yakutsk">
+    <noscript
+      ><div>
+        <img
+          src="https://mc.yandex.ru/watch/111819324"
+          class="metric-pixel"
+          alt=""
+        /></div
+    ></noscript>
+    <a class="skip-link" href="#content">К содержанию</a>
+
+    <header class="topbar" data-ui-layer>
+      <a class="brand" href="#top" aria-label="АЙАН — в начало">
+        <img
+          src="./assets/logo-ayan-header.webp"
+          alt="АЙАН"
+          width="112"
+          height="71"
+        />
+      </a>
+      <div class="topbar-route" aria-label="Маршрут доставки">
+        <span data-route-start>Владивосток</span><i></i
+        ><span data-route-end>Якутск</span>
+      </div>
+      <nav class="topbar-actions" aria-label="Навигация">
+        <a class="topbar-link js-play-journey" href="#details"
+          >Как все пройдет</a
+        >
+        <button
+          class="button button-primary button-small js-open-form"
+          data-cta-location="header"
+          type="button"
+        >
+          Получить расчет <span aria-hidden="true">↗</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="journey" id="top" aria-labelledby="hero-title">
+        <div class="journey-stage">
+          <canvas id="cargo-scene" aria-hidden="true"></canvas>
+          <div class="scene-atmosphere" aria-hidden="true"></div>
+          <div
+            class="city-type city-type-start"
+            data-route-start
+            aria-hidden="true"
+          >
+            ВЛАДИВОСТОК
+          </div>
+          <div
+            class="city-type city-type-end"
+            data-route-end
+            aria-hidden="true"
+          >
+            ЯКУТСК
+          </div>
+
+          <div
+            class="journey-panel hero-panel"
+            data-scene-step="0"
+            data-ui-layer
+          >
+            <div class="hero-copy">
+              <p class="scene-kicker">Бережная доставка вещей и покупок</p>
+              <h1 id="hero-title">
+                <span class="hero-title-line">Доставим груз</span><br /><em
+                  ><span data-route-preposition>в</span>
+                  <span data-route-end data-route-end-case>Якутск</span></em
+                >
+              </h1>
+              <button class="direction-swap js-swap-direction" type="button">
+                Поменять направление <span aria-hidden="true">⇄</span>
+              </button>
+              <p class="hero-lead">
+                Груз может быть у вас, продавца или в магазине. Наши менеджеры
+                подготовят расчет в течение рабочего дня и уточнят все важные
+                детали.
+              </p>
+              <div class="hero-actions">
+                <button
+                  class="button button-primary button-large js-open-form"
+                  data-cta-location="hero"
+                  type="button"
+                >
+                  Получить расчет <span aria-hidden="true">↗</span>
+                </button>
+                <a class="text-link js-play-journey" href="#details"
+                  >Как все пройдет</a
+                >
+              </div>
+              <div class="hero-facts" aria-label="Основные условия">
+                <span><strong>4–6 дней</strong> после выхода машины</span>
+                <span><strong>В течение дня</strong> подготовим расчет</span>
+                <span><strong>Груз застрахован</strong> после приемки</span>
+              </div>
+            </div>
+          </div>
+
+          <article
+            class="journey-panel scene-note note-left"
+            data-scene-step="1"
+            data-ui-layer
+            aria-hidden="true"
+            inert
+          >
+            <p class="scene-kicker">Передача</p>
+            <h2>Начнем там, где груз</h2>
+            <p>
+              У вас, продавца или в магазине — менеджер согласует удобный способ
+              передачи.
+            </p>
+          </article>
+
+          <article
+            class="journey-panel scene-note note-right"
+            data-scene-step="2"
+            data-ui-layer
+            aria-hidden="true"
+            inert
+          >
+            <p class="scene-kicker">Приемка</p>
+            <h2>Все важное зафиксируем</h2>
+            <p>
+              Проверим число мест, вес, размеры и упаковку. Фото сделаем по
+              запросу.
+            </p>
+          </article>
+
+          <article
+            class="journey-panel scene-note note-left transit-note"
+            data-scene-step="3"
+            data-ui-layer
+            aria-hidden="true"
+            inert
+          >
+            <p class="scene-kicker">В пути</p>
+            <h2><strong>4–6</strong> дней</h2>
+            <p>Груз застрахован. Статус можно проверить в личном кабинете.</p>
+          </article>
+
+          <article
+            class="journey-panel arrival-ticket"
+            data-scene-step="4"
+            data-ui-layer
+            aria-hidden="true"
+            inert
+          >
+            <div class="ticket-node" aria-hidden="true"><i></i></div>
+            <p class="ticket-kicker" data-arrival-city>Якутск · груз прибыл</p>
+            <h2>Можно забирать</h2>
+            <button
+              class="warehouse-trigger js-open-warehouse"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="warehouse-dialog"
+              data-warehouse-trigger
+            >
+              <span data-arrival-copy
+                >Склад АЙАН · ул. 50 лет Советской Армии, 53/1</span
+              >
+              <b aria-hidden="true">→</b>
+            </button>
+            <p class="arrival-note" data-arrival-note hidden>
+              Место выдачи во Владивостоке заранее подтвердит менеджер.
+            </p>
+            <button
+              class="button button-primary js-open-form"
+              data-cta-location="journey_end"
+              type="button"
+            >
+              Рассчитать доставку <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <div class="route-rail" aria-label="Этапы перевозки">
+            <div class="route-rail-track"><i></i></div>
+            <ol>
+              <li class="is-active">Груз</li>
+              <li>Передача</li>
+              <li>Приемка</li>
+              <li>В пути</li>
+              <li data-route-end>Якутск</li>
+            </ol>
+          </div>
+          <p class="scroll-prompt">
+            Прокрутите — покажем весь путь <span>↓</span>
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="trust-strip"
+        id="details"
+        tabindex="-1"
+        aria-label="Условия доставки"
+      >
+        <span class="anchor-alias" id="proof" aria-hidden="true"></span>
+        <div class="shell trust-strip-grid">
+          <article>
+            <span>Передача</span>
+            <strong>Все согласуем</strong>
+            <p>Груз может быть у вас, продавца или в магазине.</p>
+          </article>
+          <article>
+            <span>До отправки</span>
+            <strong>Сначала сообщим</strong>
+            <p>Если вес или размеры изменятся, обсудим это до рейса.</p>
+          </article>
+          <article>
+            <span>В пути</span>
+            <strong>Статус под рукой</strong>
+            <p>После приемки путь груза виден в личном кабинете.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="calculation" aria-labelledby="calculation-title">
+        <div class="shell calculation-grid">
+          <div class="calculation-copy">
+            <p class="section-label">Первый расчет</p>
+            <h2 id="calculation-title">Трех вводных достаточно</h2>
+            <p>
+              Точные цифры не нужны. Опишите груз примерно — менеджер сам задаст
+              нужные вопросы.
+            </p>
+            <button
+              class="button button-dark button-large js-open-form"
+              data-cta-location="calculation"
+              type="button"
+            >
+              Описать груз <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <ol class="calculation-inputs">
+            <li><span>Что</span><strong>нужно доставить</strong></li>
+            <li><span>Где</span><strong>находится груз</strong></li>
+            <li><span>Как</span><strong>с вами связаться</strong></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="compact-faq" aria-labelledby="faq-title">
+        <div class="shell faq-layout">
+          <div>
+            <p class="section-label">Спокойно отвечаем</p>
+            <h2 id="faq-title">Что важно знать</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Груз пока у продавца. Что дальше?<span>+</span></summary>
+              <p>
+                Пришлите ссылку или контакт. Менеджер уточнит, где находится
+                груз, когда он будет готов и как лучше организовать передачу.
+                Продавца и работу товара мы не проверяем.
+              </p>
+            </details>
+            <details>
+              <summary>Когда я узнаю стоимость?<span>+</span></summary>
+              <p>
+                Если данных хватает, сразу дадим ориентир. Полный расчет
+                подготовим в течение рабочего дня. Если после приемки изменятся
+                вес или размеры, сначала все согласуем с вами.
+              </p>
+            </details>
+            <details>
+              <summary>Можно получить груз по адресу?<span>+</span></summary>
+              <p>
+                Укажите адрес в заявке. Менеджер проверит возможность и условия
+                адресной доставки. В Якутске груз также можно забрать со склада
+                АЙАН; место выдачи во Владивостоке менеджер подтвердит заранее.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="final-title">
+        <div class="cta-route" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="shell final-inner">
+          <p>Все важное уточним сами</p>
+          <h2 id="final-title">Давайте доставим<br />ваш груз</h2>
+          <button
+            class="button button-primary button-large js-open-form"
+            data-cta-location="final"
+            type="button"
+          >
+            Получить расчет <span aria-hidden="true">↗</span>
+          </button>
+          <a
+            class="phone-link js-contact"
+            data-contact-channel="phone"
+            href="tel:+79245600014"
+            >+7 924 560-00-14</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-grid">
+        <img
+          src="./assets/logo-ayan-header.webp"
+          alt="АЙАН"
+          width="112"
+          height="71"
+        />
+        <p>
+          ООО «Транспортная компания АЙАН»<br />ИНН 1400007034 · ОГРН
+          1221400003648
+        </p>
+        <div>
+          <button
+            class="footer-address js-open-warehouse"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="warehouse-dialog"
+            data-warehouse-trigger
+          >
+            Склад в Якутске
+            <span>ул. 50 лет Советской Армии, 53/1 →</span>
+          </button>
+          <a
+            class="js-contact"
+            data-contact-channel="email"
+            href="mailto:office@aian14.ru"
+            >office@aian14.ru</a
+          >
+          <a
+            href="https://aian14.ru/privacy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Политика обработки данных</a
+          >
+          <a
+            href="https://aian14.ru/policy-application/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Согласие для заявки</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <button
+        class="js-open-form"
+        data-cta-location="mobile_sticky"
+        type="button"
+      >
+        Получить расчет <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <dialog
+      class="dialog warehouse-dialog"
+      id="warehouse-dialog"
+      aria-labelledby="warehouse-title"
+      aria-describedby="warehouse-description"
+    >
+      <button
+        class="dialog-close js-close-warehouse"
+        type="button"
+        aria-label="Закрыть карточку склада"
+      >
+        ×
+      </button>
+      <div class="dialog-scroll warehouse-dialog-grid">
+        <div class="warehouse-visual" aria-hidden="true">
+          <div class="warehouse-grid"></div>
+          <div class="warehouse-route"><i></i><i></i><i></i></div>
+          <div class="warehouse-pin"><span></span></div>
+          <p>62.0774° N<br />129.7945° E</p>
+        </div>
+        <div class="warehouse-info">
+          <p class="dialog-kicker">Якутск · склад АЙАН</p>
+          <h2 id="warehouse-title">Склад АЙАН в Якутске</h2>
+          <p id="warehouse-description">
+            Здесь бережно принимаем и выдаем грузы. Ниже — адрес, часы работы и
+            телефон.
+          </p>
+          <address>
+            <a
+              class="warehouse-address js-warehouse-directions"
+              href="https://2gis.ru/yakutsk/directions/points/%7C129.794367%2C62.076509%3B70000001096327067"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ул. 50 лет Советской Армии, 53/1 <span>↗</span>
+            </a>
+          </address>
+          <dl class="warehouse-facts">
+            <div>
+              <dt>Часы работы</dt>
+              <dd>ПН–ПТ 09:00–18:00</dd>
+            </div>
+            <div>
+              <dt>Отдел перевозок</dt>
+              <dd>
+                <a class="js-warehouse-phone" href="tel:+79681507002"
+                  >+7 968 150-70-02</a
+                >
+              </dd>
+            </div>
+          </dl>
+          <div class="warehouse-actions">
+            <a
+              class="button button-primary js-warehouse-directions"
+              href="https://2gis.ru/yakutsk/directions/points/%7C129.794367%2C62.076509%3B70000001096327067"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Маршрут в 2ГИС <span>↗</span></a
+            >
+            <button class="text-button js-warehouse-cta" type="button">
+              Получить расчет →
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      class="dialog lead-dialog"
+      id="lead-dialog"
+      aria-labelledby="form-title"
+      aria-describedby="form-description"
+    >
+      <div class="dialog-scroll lead-dialog-scroll">
+        <button
+          class="dialog-close js-close-form"
+          type="button"
+          aria-label="Закрыть форму"
+        >
+          ×
+        </button>
+        <header class="lead-dialog-header">
+          <p class="dialog-kicker">Расчет доставки</p>
+          <h2 id="form-title">Расскажите о грузе</h2>
+          <span id="form-description"
+            >Можно без точных цифр. Менеджер уточнит все важное и подготовит
+            расчет в течение рабочего дня.</span
+          >
+        </header>
+        <div
+          class="form-loading"
+          data-form-loading
+          role="status"
+          aria-live="polite"
+        >
+          <span></span>
+          <p>Готовим форму…</p>
+        </div>
+        <div
+          id="bitrix-form-host"
+          class="bitrix-host is-pending ym-disable-keys"
+        ></div>
+        <div class="form-fallback" role="status" aria-live="polite" hidden>
+          <h3>Не получилось загрузить форму</h3>
+          <p>Попробуйте еще раз или откройте ее в отдельной вкладке.</p>
+          <button class="button button-primary js-retry-form" type="button">
+            Попробовать снова
+          </button>
+          <a
+            class="button button-ghost js-external-form"
+            href="https://aian.bitrix24site.ru/crm_form_k7u0r/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Открыть отдельную форму</a
+          >
+          <a
+            class="fallback-phone js-contact"
+            data-contact-channel="phone"
+            href="tel:+79245600014"
+            >Позвонить +7 924 560-00-14</a
+          >
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

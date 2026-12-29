@@ -1,0 +1,21 @@
+{
+  "name": "aian-delivery-landing",
+  "private": true,
+  "version": "0.2.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner --host 127.0.0.1",
+    "build": "vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner --host 127.0.0.1",
+    "format": "prettier --write index.html ticket.html 404.html styles.css main.js cargo-scene.js vite.config.js package.json",
+    "format:check": "prettier --check index.html ticket.html 404.html styles.css main.js cargo-scene.js vite.config.js package.json"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6",
+    "vite": "7.3.6"
+  }
+}
